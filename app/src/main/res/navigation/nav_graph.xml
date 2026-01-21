@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:startDestination="@id/homeFragment">
+
+    <!-- Fragment principal: lista de episodios -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="dam.pmdm.portalwatch.HomeFragment"
+        android:label="@string/toolbar_episodios" />
+
+    <fragment
+        android:id="@+id/Ajustes"
+        android:name="dam.pmdm.portalwatch.SettingsFragment"
+        android:label="@string/toolbar_ajustes"/>
+
+</navigation>

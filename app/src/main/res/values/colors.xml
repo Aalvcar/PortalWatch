@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primarios -->
+    <color name="colorPrimary">#6200EE</color>
+    <color name="colorPrimaryVariant">#3700B3</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+
+    <!-- Secundarios -->
+    <color name="colorSecondary">#03DAC6</color>
+    <color name="colorSecondaryVariant">#018786</color>
+    <color name="colorOnSecondary">#000000</color>
+    <color name="amarillo"> #FFEB3B</color>
+    <color name="verde_neon">#00FF9C</color>
+
+    <color name="login_button_bg">#6200EE</color>
+    <color name="login_button_bg_pressed">#3700B3</color>
+    <color name="login_button_text">#FFFFFF</color>
+
+    <color name="morado_claro">#C9A36BF4</color>
+
+    <!-- Texto y fondo -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="background">#F5F5F5</color>
+
+    <!-- Errores -->
+    <color name="error">#B00020</color>
+</resources>

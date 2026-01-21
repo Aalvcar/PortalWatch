@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "980971421147",
+    "project_id": "portalwatch-5edf6",
+    "storage_bucket": "portalwatch-5edf6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:980971421147:android:dd1cc04e995daace2cfbfe",
+        "android_client_info": {
+          "package_name": "dam.pmdm.portalwatch"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDu4ASsHDJp1lRgAsGz-U2wevQHy0R78To"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PortalWatch</string>
+    <string name="text_btn_login">Login</string>
+    <string name="text_plc_pass">Password</string>
+    <string name="text_plc_email">Email</string>
+    <string name="text_btn_logout">Log out</string>
+    <string name="text_tbn_registrarse">Register</string>
+    <string name="text_imgLogo_description">Rick_Morty Logo</string>
+    <string name="text_btn_registrarse">Register</string>
+    <string name="text_plc_confirmPass">Repeat Password</string>
+
+    <!-- For dialog messages -->
+    <string name="message_ok">Registration successful</string>
+    <string name="title_error">Error</string>
+
+    <!-- For login errors -->
+    <string name="titulo_error_login">Authentication Error</string>
+    <string name="cuerpo_error_login">Incorrect email or password</string>
+    <string name="campos_obligatorios">Email and password are required</string>
+
+    <!-- For validations -->
+    <string name="validation_email">Invalid email</string>
+    <string name="validation_password">Password must be at least 6 characters</string>
+    <string name="validation_password_repeat">Passwords do not match</string>
+
+    <!-- For user creation errors -->
+    <string name="error_BBDD">Please try again later, database error</string>
+
+    <string name="lateral_estadisticas">Statistics</string>
+    <string name="lateral_ajustes">Settings</string>
+    <string name="lateral_acercaDe">About...</string>
+    <string name="lateral_logout">Logout</string>
+    <string name="lateral_inicio">Episodes</string>
+    <string name="portalwatch">PortalWatch</string>
+
+    <string name="titulo_dialog_about">About PortalWatch</string>
+    <string name="texto_dialog_about"><![CDATA[Developed by Antonio Álvarez Cárdenas\nRick & Morty API\nVersion 1.0]]></string>
+
+    <string name="toolbar_episodios">Episodes</string>
+    <string name="toolbar_ajustes">Settings</string>
+
+    <string name="switch_dark_mode">Dark mode</string>
+    <string name="switch_light_mode">Light mode</string>
+
+    <string-array name="theme_options">
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
+
+    <string-array name="language_options">
+        <item>Spanish</item>
+        <item>English</item>
+        <item>French</item>
+
+    </string-array>
+    <string name="settings_saved">Settings saved successfully</string>
+    <string name="menu_ajustes">Settings</string>
+    <string name="menu_tema">Theme</string>
+    <string name="menu_idioma">Lenguage</string>
+    <string name="menu_guardar">Save</string>
+
+    <string name="label_watch">Show</string>
+    <string-array name="filter_options">
+        <item>All</item>
+        <item>Watched only</item>
+    </string-array>
+
+</resources>

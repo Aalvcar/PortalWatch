@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name">PortalWatch</string>
+    <string name="text_btn_login">Login</string>
+    <string name="text_plc_pass">Contraseña</string>
+    <string name="text_plc_email">Email</string>
+    <string name="text_btn_logout">Cerrar sesión</string>
+    <string name="text_tbn_registrarse">Registrarse</string>
+    <string name="text_imgLogo_description">Logo de Rik_Morty</string>
+    <string name="text_btn_registrarse">Registrarse</string>
+    <string name="text_plc_confirmPass">Repetir contraseña</string>
+
+    <!-- Para los mensajes de los dialog-->
+    <string name="message_ok">Registro exitoso</string>
+    <string name="title_error">Error</string>
+
+        <!-- Para error de login-->
+    <string name="titulo_error_login">Error al autenticar</string>
+    <string name="cuerpo_error_login">Email o contraseña incorrectos</string>
+    <string name="campos_obligatorios">Email y contraseña obligatorios</string>
+
+         <!-- Para las validaciones -->
+    <string name="validation_email">Email no válido</string>
+    <string name="validation_password">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="validation_password_repeat">Las contraseñas no coinciden</string>
+
+        <!-- Para error de creacion usuario-->
+    <string name="error_BBDD">Inténtelo de nuevo más tarde, error en la BBDD</string>
+    <string name="lateral_estadisticas">Estadísticas</string>
+    <string name="lateral_ajustes">Ajustes</string>
+    <string name="lateral_acercaDe">Acerca de...</string>
+    <string name="lateral_logout">Salir</string>
+    <string name="lateral_inicio">Episodios</string>
+    <string name="portalwatch">PortalWatch</string>
+    <string name="titulo_dialog_about">Acerca de PortalWatch</string>
+    <string name="texto_dialog_about"><![CDATA[Desarrollado por Antonio Álvarez Cárdenas\nAPI de Rick & Morty\nVersión 1.0]]></string>
+
+    <string name="toolbar_episodios">Episodios</string>
+    <string name="toolbar_ajustes">Ajustes</string>
+
+    <string name="switch_dark_mode">Modo oscuro</string>
+    <string name="switch_light_mode">Modo claro</string>
+
+    <string-array name="theme_options">
+        <item>Claro</item>
+        <item>Oscuro</item>
+    </string-array>
+
+    <string-array name="language_options">
+        <item>Spanish</item>
+        <item>English</item>
+        <item>French</item>
+
+    </string-array>
+    <string name="settings_saved">Ajustes guardados correctamente</string>
+    <string name="menu_ajustes">Ajustes</string>
+    <string name="menu_tema">Tema</string>
+    <string name="menu_idioma">Idioma</string>
+    <string name="menu_guardar">Guardar</string>
+
+
+    <string name="label_watch">Ver</string>
+    <string-array name="filter_options">
+        <item>Todos</item>
+        <item>Solo vistos</item>
+    </string-array>
+
+
+</resources>

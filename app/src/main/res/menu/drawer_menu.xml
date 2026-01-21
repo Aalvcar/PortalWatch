@@ -1,0 +1,29 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@drawable/logo_home"
+        android:title="@string/lateral_inicio" />
+
+    <item
+        android:id="@+id/Estadísticas"
+        android:icon="@drawable/logo_estadisticas"
+        android:title="@string/lateral_estadisticas" />
+
+    <item
+        android:id="@+id/Ajustes"
+        android:icon="@drawable/logo_settings"
+        android:title="@string/lateral_ajustes"
+        />
+
+    <item
+        android:id="@+id/Acerca_de"
+        android:icon="@drawable/logo_acerca_de"
+        android:title="@string/lateral_acercaDe" />
+
+    <item
+        android:id="@+id/logout"
+        android:icon="@drawable/baseline_logout_24"
+        android:title="@string/lateral_logout" />
+
+</menu>

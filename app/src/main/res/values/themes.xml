@@ -1,0 +1,81 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.PortalWatch" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowSplashScreenAnimatedIcon" tools:ignore="NewApi">
+            @drawable/launcher_icon
+        </item>
+        <item name="android:windowSplashScreenBackground" tools:ignore="NewApi">
+            @color/colorSecondaryVariant
+        </item>
+    </style>
+
+    <style name="Theme.PortalWatch" parent="Base.Theme.PortalWatch" />
+
+
+    <!-- BOTONES -->
+    <style name="LoginButton" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/colorSecondary</item>
+        <item name="android:textColor">@color/colorPrimaryVariant</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:layout_gravity">center</item>
+    </style>
+
+    <style name="ToolbarStyle" parent="Widget.Material3.Toolbar">
+        <!-- Fondo según el tema -->
+        <item name="android:background">@color/colorSecondary</item>
+        <!-- Color del texto -->
+        <item name="titleTextColor">@color/colorPrimaryVariant</item>
+        <!-- Elevación -->
+        <item name="android:elevation">4dp</item>
+        <!-- Texto -->
+        <item name="titleTextAppearance">@style/ToolbarTitleText</item>
+    </style>
+
+    <style name="btn_save_style" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/colorSecondary</item>
+        <item name="android:textColor">@color/colorPrimaryVariant</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <style name="swt_theme_style" parent="Widget.MaterialComponents.CompoundButton.Switch">
+        <!-- Color del círculo cuando está activado -->
+        <item name="thumbTint">@color/colorPrimary</item>
+        <!-- Color de la barra cuando está activado -->
+        <item name="trackTint">@color/colorSecondary</item>
+    </style>
+
+    <style name="ToolbarTitleText" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:textSize">27sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="pestanna_vistos">
+        <!-- Fondo del layout -->
+        <item name="android:background">@color/morado_claro</item>
+    </style>
+
+    <style name="label_vistos">
+        <item name="android:textColor">@color/verde_neon</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+
+    </style>
+    <!-- Estilo para el Spinner -->
+    <style name="spinner_vistos">
+        <!-- Color del texto en el Spinner -->
+        <item name="android:textSize">12sp</item>
+        <!-- Color del fondo del Spinner -->
+        <item name="android:backgroundTint">@color/verde_neon</item>
+        <!-- Padding interno -->
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:layout_gravity">center</item>
+    </style>
+
+
+</resources>

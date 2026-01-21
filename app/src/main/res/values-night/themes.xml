@@ -1,0 +1,21 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.PortalWatch" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your dark theme here. -->
+        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    </style>
+
+    <style name="ToolbarStyle" parent="Widget.MaterialComponents.Toolbar">
+        <!-- Fondo según el tema -->
+        <item name="android:background">@color/text_secondary</item>
+        <!-- Color del texto -->
+        <item name="titleTextColor">@color/verde_neon</item>
+    </style>
+
+    <style name="pestanna_vistos">
+        <!-- Fondo del layout -->
+        <item name="android:background">@color/text_secondary</item>
+        <item name="titleTextColor">@color/verde_neon</item>
+
+    </style>
+</resources>
