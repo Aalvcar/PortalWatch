@@ -5,6 +5,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Spinner
+import androidx.activity.enableEdgeToEdge
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
@@ -31,10 +34,20 @@ class MainActivity : BaseActivity() {
             finish()
             return
         }
+        enableEdgeToEdge()
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
+        ViewCompat.setOnApplyWindowInsetsListener(binding.coordinatorLayout) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(
+                systemBars.left,
+                systemBars.top,
+                systemBars.right,
+                systemBars.bottom
+            )
+            insets
+        }
         // Toolbar
         setSupportActionBar(binding.toolbar)
 
@@ -46,7 +59,7 @@ class MainActivity : BaseActivity() {
         // AppBarConfiguration + Drawer
         appBarConfiguration = AppBarConfiguration(
             setOf(R.id.homeFragment),      // fragments raíz
-            binding.drawerLayout           // 👈 DrawerLayout
+            binding.drawerLayout           //  DrawerLayout
         )
 
         // Toolbar - NavController - Drawer (hamburguesa)
