@@ -22,8 +22,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:text="@string/titulo_dialog_about"
-            android:textColor="@color/colorSecondaryVariant"
             android:textSize="18sp"
+            style="@style/titulo_dialog"
             android:textStyle="bold" />
     </LinearLayout>
     <!-- Línea divisoria -->

@@ -73,7 +73,7 @@
     </style>
     <!-- Estilo para el Spinner -->
     <style name="spinner_vistos">
-        <!-- Color del texto en el Spinner -->
+
         <item name="android:textSize">12sp</item>
         <!-- Color del fondo del Spinner -->
         <item name="android:backgroundTint">@color/verde_neon</item>
@@ -115,6 +115,10 @@
         <item name="android:textSize">12sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/colorSecondary</item>
+    </style>
+
+    <style name="titulo_dialog">
+        <item name="android:textColor">@color/colorPrimaryVariant</item>
     </style>
 
 </resources>

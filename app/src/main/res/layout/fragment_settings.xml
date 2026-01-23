@@ -6,18 +6,14 @@
     android:orientation="vertical"
     android:padding="16dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/menu_ajustes"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp"/>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/menu_tema"
+        android:textSize="16sp"
+        android:textStyle="bold"
+
         android:layout_marginBottom="4dp"/>
 
     <com.google.android.material.switchmaterial.SwitchMaterial
@@ -33,6 +29,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/menu_idioma"
+        android:textSize="16sp"
+        android:textStyle="bold"
+
         android:layout_marginBottom="4dp"/>
     <Spinner
         android:id="@+id/spinnerLanguage"
