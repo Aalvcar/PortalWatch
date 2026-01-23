@@ -17,11 +17,14 @@
     <color name="login_button_text">#FFFFFF</color>
 
     <color name="morado_claro">#C9A36BF4</color>
+    <color name="morado_aun_mas_claro">#C9CFBEE9</color>
+
 
     <!-- Texto y fondo -->
     <color name="text_primary">#212121</color>
     <color name="text_secondary">#757575</color>
     <color name="background">#F5F5F5</color>
+    <color name="amarillo_claro">#FFF9C4</color>
 
     <!-- Errores -->
     <color name="error">#B00020</color>

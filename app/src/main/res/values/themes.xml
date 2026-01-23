@@ -57,7 +57,12 @@
 
     <style name="pestanna_vistos">
         <!-- Fondo del layout -->
-        <item name="android:background">@color/morado_claro</item>
+        <item name="android:background">#835BC3</item>
+    </style>
+
+    <style name="Main_style">
+        <!-- Fondo del layout -->
+        <item name="android:background">@color/morado_aun_mas_claro</item>
     </style>
 
     <style name="label_vistos">
@@ -77,5 +82,39 @@
         <item name="android:layout_gravity">center</item>
     </style>
 
+    <!-- Estilo para el CardView de episodio -->
+    <style name="EpisodeCardView">
+        <!-- Fondo amarillo claro -->
+        <item name="cardBackgroundColor">@color/morado_aun_mas_claro</item>
+        <!-- Esquinas redondeadas -->
+        <item name="cardCornerRadius">12dp</item>
+        <!-- Elevación -->
+        <item name="cardElevation">4dp</item>
+        <!-- Padding interno -->
+        <item name="android:padding">16dp</item>
+    </style>
+
+    <!-- Estilo para el código del episodio -->
+    <style name="EpisodeCodeText">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@android:color/black</item>
+    </style>
+
+    <!-- Estilo para el nombre del episodio -->
+    <style name="EpisodeNameText">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/amarillo</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <!-- Estilo para la fecha de emisión -->
+    <style name="EpisodeDateText">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/colorSecondary</item>
+    </style>
 
 </resources>
