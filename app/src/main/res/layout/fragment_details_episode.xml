@@ -4,46 +4,43 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp">
+    android:padding="16dp"
+    style="@style/pestanna_detalles">
 
-    <!-- Nombre del episodio (centrado y grande) -->
+    <!-- Nombre del episodio -->
     <TextView
         android:id="@+id/tvEpisodeName"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Pilot"
-        android:textSize="28sp"
-        android:textStyle="bold"
         android:gravity="center"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toTopOf="@id/tvEpisodeCode"
-        app:layout_constraintVertical_chainStyle="packed" />
+        app:layout_constraintVertical_chainStyle="packed"
+        style="@style/EpisodeTitle" />
 
     <!-- Código del episodio -->
     <TextView
         android:id="@+id/tvEpisodeCode"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="S01E01"
-        android:textSize="16sp"
         app:layout_constraintTop_toBottomOf="@id/tvEpisodeName"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp" />
+        android:layout_marginTop="8dp"
+        style="@style/EpisodeCode" />
 
     <!-- Fecha de emisión -->
     <TextView
         android:id="@+id/tvEpisodeAirDate"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="December 2, 2013"
-        android:textSize="14sp"
         app:layout_constraintTop_toBottomOf="@id/tvEpisodeCode"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="4dp" />
+        android:layout_marginTop="4dp"
+        style="@style/EpisodeDate" />
 
     <!-- Grid de personajes -->
     <androidx.recyclerview.widget.RecyclerView
@@ -56,6 +53,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp" />
-
+        android:layout_marginBottom="16dp"
+        style="@style/CharactersGrid"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

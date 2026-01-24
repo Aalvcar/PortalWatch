@@ -71,4 +71,6 @@
         <item>Épisodes vus</item>
     </string-array>
 
+    <string name="Episode_Details">Détails de l\'épisode</string>
+
 </resources>

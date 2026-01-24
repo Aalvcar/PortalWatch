@@ -1,12 +1,15 @@
 package dam.pmdm.portalwatch
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import dam.pmdm.portalwatch.databinding.FragmentHomeBinding
 import dam.pmdm.portalwatch.ui.EpisodeViewModel
@@ -40,7 +43,13 @@ class HomeFragment : Fragment() {
         binding.spinnerFilter.setSelection(0) // Todos por defecto
 
         // Inicializar adapter
-        episodeAdapter = EpisodeAdapter(emptyList())
+        episodeAdapter = EpisodeAdapter(emptyList()) { episode ->
+            val bundle = bundleOf("episodeId" to episode.id)
+            findNavController().navigate(
+                R.id.detailsEpisodeFragment,
+                bundle
+            )
+        }
 
         // Configurar RecyclerView
         binding.rvEpisodes.apply {

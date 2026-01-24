@@ -66,4 +66,6 @@
         <item>Watched only</item>
     </string-array>
 
+    <string name="Episode_Details">Episode Details</string>
+
 </resources>

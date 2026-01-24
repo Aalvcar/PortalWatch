@@ -8,13 +8,20 @@ import androidx.recyclerview.widget.RecyclerView
 import dam.pmdm.portalwatch.model.Episode
 
 class EpisodeAdapter(
-    private var episodes: List<Episode>
+    private var episodes: List<Episode>,
+    private val onEpisodeClick: (Episode) -> Unit
 ) : RecyclerView.Adapter<EpisodeAdapter.EpisodeViewHolder>() {
 
     inner class EpisodeViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val name: TextView = itemView.findViewById(R.id.tvEpisodeName)
         val code: TextView = itemView.findViewById(R.id.tvEpisodeCode)
         val date: TextView = itemView.findViewById(R.id.tvAirDate)
+
+        fun bind(episode: Episode) {
+            itemView.setOnClickListener {
+                onEpisodeClick(episode)
+            }
+        }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EpisodeViewHolder {
@@ -28,6 +35,8 @@ class EpisodeAdapter(
         holder.name.text = episode.name
         holder.code.text = episode.episode
         holder.date.text = episode.air_date
+        holder.bind(episodes[position])
+
     }
 
     override fun getItemCount(): Int = episodes.size

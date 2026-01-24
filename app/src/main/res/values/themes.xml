@@ -117,8 +117,41 @@
         <item name="android:textColor">@color/colorSecondary</item>
     </style>
 
-    <style name="titulo_dialog">
+        <style name="titulo_dialog">
         <item name="android:textColor">@color/colorPrimaryVariant</item>
     </style>
+
+    <!-- Para la pantalla de detalles de episodios -->
+    <style name="pestanna_detalles">
+        <!-- Fondo del layout -->
+        <item name="android:background">#835BC3</item>
+    </style>
+    <!-- Nombre del episodio -->
+    <style name="EpisodeTitle">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/amarillo</item>
+    </style>
+
+    <!-- Código del episodio -->
+    <style name="EpisodeCode">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/verde_neon</item>
+    </style>
+
+    <!-- Fecha de emisión -->
+    <style name="EpisodeDate">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/colorOnPrimary</item>
+    </style>
+
+    <!-- RecyclerView de personajes -->
+    <style name="CharactersGrid">
+        <item name="android:clipToPadding">false</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:scrollbars">vertical</item>
+    </style>
+
 
 </resources>

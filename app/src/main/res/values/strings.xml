@@ -64,5 +64,6 @@
         <item>Solo vistos</item>
     </string-array>
 
+    <string name="Episode_Details">Detalles del episodio</string>
 
 </resources>
