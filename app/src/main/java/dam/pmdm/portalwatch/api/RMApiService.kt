@@ -1,6 +1,7 @@
 package dam.pmdm.portalwatch.api
 
 import dam.pmdm.portalwatch.model.CharacterResponse
+import dam.pmdm.portalwatch.model.Characters
 import dam.pmdm.portalwatch.model.Episode
 import dam.pmdm.portalwatch.model.EpisodeResponse
 import retrofit2.http.GET
@@ -22,4 +23,8 @@ interface RMApiService {
     suspend fun getEpisodeById(
         @Path("id") id: Int
     ): Episode
+
+    @GET("character/{id}")
+    suspend fun getCharacterById(@Path("id") id: Int): Characters
+
 }

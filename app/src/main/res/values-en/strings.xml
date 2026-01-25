@@ -67,5 +67,6 @@
     </string-array>
 
     <string name="Episode_Details">Episode Details</string>
+    <string name="retry">Load</string>
 
 </resources>

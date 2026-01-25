@@ -7,11 +7,18 @@ import androidx.lifecycle.viewModelScope
 import dam.pmdm.portalwatch.api.RetrofitInstance
 import dam.pmdm.portalwatch.model.Episode
 import kotlinx.coroutines.launch
+import dam.pmdm.portalwatch.model.Characters
+import kotlinx.coroutines.delay
+
 
 class EpisodeDetailViewModel : ViewModel() {
 
     private val _episode = MutableLiveData<Episode?>()
     val episode: LiveData<Episode?> = _episode
+
+    private val _characters = MutableLiveData<List<Characters>>()
+    val characters: LiveData<List<Characters>> = _characters
+
 
     private val _isLoading = MutableLiveData<Boolean>()
     val isLoading: LiveData<Boolean> = _isLoading
@@ -34,4 +41,23 @@ class EpisodeDetailViewModel : ViewModel() {
             }
         }
     }
+
+    fun loadCharacters(characterUrls: List<String>) {
+        viewModelScope.launch {
+            val characterList = mutableListOf<Characters>()
+            try {
+                for (url in characterUrls) {
+                    // Extraer el ID del personaje de la URL
+                    val id = url.substringAfterLast("/").toInt()
+                    val character = RetrofitInstance.api.getCharacterById(id)
+                    characterList.add(character)
+                }
+                _characters.value = characterList
+            } catch (e: Exception) {
+                _characters.value = emptyList()
+                _error.value = "Demasiadas peticiones a la API"
+            }
+        }
+    }
+
 }

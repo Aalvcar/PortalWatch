@@ -1,26 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    style="@style/pestanna_vistos"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:padding="16dp"
-    style="@style/pestanna_vistos">
+    android:padding="16dp">
 
-    <!-- LABEL -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRetry"
+        style="@style/btn_act_style"
+        android:layout_width="41dp"
+        android:layout_height="41dp"
+        app:iconTint="@color/colorPrimaryVariant"
+        android:layout_marginTop="10dp"
+        app:icon="@drawable/actualizar"
+        app:iconGravity="top"
+        app:layout_constraintBottom_toBottomOf="@id/labelFilter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/labelFilter" />
+
+
+    <!-- SPINNER FILTRO -->
     <TextView
         android:id="@+id/labelFilter"
         style="@style/label_vistos"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="168dp"
+        android:layout_marginStart="124dp"
         android:text="@string/label_watch"
-        app:layout_constraintBottom_toBottomOf="@+id/spinnerFilter"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="@id/spinnerFilter"
+        app:layout_constraintStart_toEndOf="@id/btnRetry"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- SPINNER FILTRO -->
+    <!-- LABEL -->
     <Spinner
         android:id="@+id/spinnerFilter"
         style="@style/spinner_vistos"
@@ -37,10 +50,11 @@
         android:id="@+id/rvEpisodes"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintTop_toBottomOf="@id/spinnerFilter"
+        android:layout_marginTop="20dp"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintTop_toBottomOf="@id/spinnerFilter" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

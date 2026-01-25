@@ -1,6 +1,6 @@
 package dam.pmdm.portalwatch.model
 
-data class Character(
+data class Characters(
     val id: Int,
     val name: String,
     val status: String,

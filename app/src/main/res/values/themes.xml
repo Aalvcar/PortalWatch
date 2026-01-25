@@ -153,5 +153,9 @@
         <item name="android:scrollbars">vertical</item>
     </style>
 
+    <style name="btn_act_style" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/colorSecondary</item>
+        <item name="cornerRadius">25dp</item>
+    </style>
 
 </resources>

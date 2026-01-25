@@ -3,7 +3,6 @@ package dam.pmdm.portalwatch
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
-import android.widget.ArrayAdapter
 import android.widget.Spinner
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
