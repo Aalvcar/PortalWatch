@@ -24,7 +24,7 @@ interface RMApiService {
         @Path("id") id: Int
     ): Episode
 
-    @GET("character/{id}")
-    suspend fun getCharacterById(@Path("id") id: Int): Characters
+    @GET("character/{ids}")
+    suspend fun getCharactersByIds(@Path("ids") ids: String): List<Characters>
 
 }

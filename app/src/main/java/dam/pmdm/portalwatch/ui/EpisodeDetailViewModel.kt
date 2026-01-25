@@ -19,7 +19,6 @@ class EpisodeDetailViewModel : ViewModel() {
     private val _characters = MutableLiveData<List<Characters>>()
     val characters: LiveData<List<Characters>> = _characters
 
-
     private val _isLoading = MutableLiveData<Boolean>()
     val isLoading: LiveData<Boolean> = _isLoading
 
@@ -30,10 +29,12 @@ class EpisodeDetailViewModel : ViewModel() {
         viewModelScope.launch {
             _isLoading.value = true
             _error.value = null
-
             try {
-                val response = RetrofitInstance.api.getEpisodeById(id) // ✨ necesitamos esta función en tu API
+                val response = RetrofitInstance.api.getEpisodeById(id)
                 _episode.value = response
+
+                // Llamar a los personajes automáticamente
+                loadCharacters(response.characters)
             } catch (e: Exception) {
                 _error.value = "Error al cargar el episodio"
             } finally {
@@ -42,22 +43,18 @@ class EpisodeDetailViewModel : ViewModel() {
         }
     }
 
-    fun loadCharacters(characterUrls: List<String>) {
+    private fun loadCharacters(characterUrls: List<String>) {
         viewModelScope.launch {
-            val characterList = mutableListOf<Characters>()
             try {
-                for (url in characterUrls) {
-                    // Extraer el ID del personaje de la URL
-                    val id = url.substringAfterLast("/").toInt()
-                    val character = RetrofitInstance.api.getCharacterById(id)
-                    characterList.add(character)
-                }
+                val ids = characterUrls.joinToString(",") { it.substringAfterLast("/") }
+                val characterList = RetrofitInstance.api.getCharactersByIds(ids)
                 _characters.value = characterList
             } catch (e: Exception) {
                 _characters.value = emptyList()
-                _error.value = "Demasiadas peticiones a la API"
+                _error.value = "Error al cargar personajes"
             }
         }
     }
-
 }
+
+

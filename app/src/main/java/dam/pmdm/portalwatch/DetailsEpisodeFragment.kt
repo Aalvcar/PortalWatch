@@ -32,36 +32,32 @@ class DetailsEpisodeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Inicializar el adapter de personajes con lista vacía
+        // Inicializar adapter
         characterAdapter = CharacterAdapter(emptyList())
 
-        // RecyclerView de personajes (grid 3 columnas)
         val rvCharacters = view.findViewById<RecyclerView>(R.id.rvCharactersGrid)
         rvCharacters.apply {
             layoutManager = GridLayoutManager(requireContext(), 3)
             adapter = characterAdapter
         }
 
-        // Observamos el episodio
+        // Observar episodio
         viewModel.episode.observe(viewLifecycleOwner) { episode ->
             episode?.let {
-                view.findViewById<TextView>(R.id.tvEpisodeName)?.text = it.name
-                view.findViewById<TextView>(R.id.tvEpisodeCode)?.text = it.episode
-                view.findViewById<TextView>(R.id.tvEpisodeAirDate)?.text = it.air_date
-
-                // Cargar los personajes del episodio
-                viewModel.loadCharacters(it.characters)
+                view.findViewById<TextView>(R.id.tvEpisodeName).text = it.name
+                view.findViewById<TextView>(R.id.tvEpisodeCode).text = it.episode
+                view.findViewById<TextView>(R.id.tvEpisodeAirDate).text = it.air_date
             }
         }
 
-        // Observamos la lista de personajes
+        // Observar personajes
         viewModel.characters.observe(viewLifecycleOwner) { characters ->
             characterAdapter.updateList(characters)
         }
 
-        // Observamos errores
-        viewModel.error.observe(viewLifecycleOwner) { errorMsg ->
-            errorMsg?.let {
+        // Observar errores
+        viewModel.error.observe(viewLifecycleOwner) { error ->
+            error?.let {
                 Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
             }
         }
@@ -70,3 +66,4 @@ class DetailsEpisodeFragment : Fragment() {
         viewModel.loadEpisode(episodeId)
     }
 }
+
