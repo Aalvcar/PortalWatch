@@ -67,5 +67,7 @@
     <string name="Episode_Details">Detalles del episodio</string>
     <string name="retry">Actualizar</string>
 
+    <string name="btn_visto">Visto</string>
+
 
 </resources>

@@ -7,44 +7,43 @@
     android:layout_height="match_parent"
     android:padding="16dp">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnRetry"
+    <Button
+        android:id="@+id/btnSeen"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_visto"
+        android:visibility="gone"
+        android:layout_marginTop="16dp"
         style="@style/btn_act_style"
-        android:layout_width="41dp"
-        android:layout_height="41dp"
-        app:iconTint="@color/colorPrimaryVariant"
-        android:layout_marginTop="10dp"
-        app:icon="@drawable/actualizar"
-        app:iconGravity="top"
-        app:layout_constraintBottom_toBottomOf="@id/labelFilter"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/labelFilter" />
+        app:layout_constraintTop_toTopOf="@id/labelFilter"
+        app:layout_constraintBottom_toBottomOf="@id/labelFilter"/>
 
 
     <!-- SPINNER FILTRO -->
+
+    <!-- LABEL -->
     <TextView
         android:id="@+id/labelFilter"
         style="@style/label_vistos"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="124dp"
         android:text="@string/label_watch"
-        app:layout_constraintBottom_toBottomOf="@id/spinnerFilter"
-        app:layout_constraintStart_toEndOf="@id/btnRetry"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_marginEnd="8dp"
+        app:layout_constraintEnd_toStartOf="@id/spinnerFilter"
+        app:layout_constraintTop_toTopOf="@id/spinnerFilter"
+        app:layout_constraintBottom_toBottomOf="@id/spinnerFilter" />
 
-    <!-- LABEL -->
+
     <Spinner
         android:id="@+id/spinnerFilter"
         style="@style/spinner_vistos"
         android:layout_width="175dp"
         android:layout_height="20dp"
         android:spinnerMode="dropdown"
-        app:layout_constraintBottom_toBottomOf="@id/labelFilter"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintStart_toEndOf="@id/labelFilter"
-        app:layout_constraintTop_toTopOf="@id/labelFilter" />
+        app:layout_constraintTop_toTopOf="parent" />
+
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvEpisodes"

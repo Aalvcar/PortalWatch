@@ -5,7 +5,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
-import android.widget.Button
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -43,14 +42,24 @@ class HomeFragment : Fragment() {
         binding.spinnerFilter.setSelection(0) // Todos por defecto
 
         // Inicializar adapter
-        episodeAdapter = EpisodeAdapter(emptyList()) { episode ->
-            val bundle = bundleOf("episodeId" to episode.id)
-            findNavController().navigate(
-                R.id.detailsEpisodeFragment,
-                bundle
-            )
-        }
+        episodeAdapter = EpisodeAdapter(
+            emptyList(),
+            onEpisodeClick = { episode ->
+                val bundle = bundleOf("episodeId" to episode.id)
+                findNavController().navigate(
+                    R.id.detailsEpisodeFragment,
+                    bundle
+                )
+            },
+            onSelectionChanged = { hasSelection ->
+                binding.btnSeen.visibility =
+                    if (hasSelection) View.VISIBLE else View.GONE
+            }
+        )
 
+        binding.btnSeen.setOnClickListener {
+            episodeAdapter.clearSelection()
+        }
         // Configurar RecyclerView
         binding.rvEpisodes.apply {
             layoutManager = LinearLayoutManager(requireContext())
@@ -67,17 +76,7 @@ class HomeFragment : Fragment() {
         // Cargar episodios
         episodesViewModel.loadEpisodes()
 
-        binding.btnRetry.setOnClickListener {
-            episodesViewModel.loadEpisodes()
-        }
 
-        episodesViewModel.error.observe(viewLifecycleOwner) { error ->
-            binding.btnRetry.visibility =
-                if (error != null) View.VISIBLE else View.GONE
-        }
-        episodesViewModel.isLoading.observe(viewLifecycleOwner) { loading ->
-            binding.btnRetry.isEnabled = !loading
-        }
     }
 
 
