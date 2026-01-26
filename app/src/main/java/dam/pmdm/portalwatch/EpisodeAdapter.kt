@@ -70,7 +70,19 @@ class EpisodeAdapter(
     }
 
     override fun onBindViewHolder(holder: EpisodeViewHolder, position: Int) {
-        holder.bind(episodes[position])
+        val episode = episodes[position]
+        holder.name.text = episode.name
+        holder.code.text = episode.episode
+        holder.date.text = episode.air_date
+        holder.bind(episode)
+
+        // Uso esto para ambiar color si ya está visto
+        val color = if (episode.watched) {
+            holder.itemView.context.getColor(R.color.text_secondary) // color para visto
+        } else {
+            holder.itemView.context.getColor(R.color.morado_aun_mas_claro) // Aqui reseteo al normal
+        }
+        holder.itemView.setBackgroundColor(color)
     }
 
     override fun getItemCount(): Int = episodes.size

@@ -5,9 +5,11 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.firebase.firestore.FirebaseFirestore
 import dam.pmdm.portalwatch.api.RetrofitInstance
 import dam.pmdm.portalwatch.model.Episode
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 
 class EpisodeViewModel : ViewModel() {
 
@@ -20,12 +22,16 @@ class EpisodeViewModel : ViewModel() {
     private val _error = MutableLiveData<String?>()
     val error: LiveData<String?> = _error
 
-    fun loadEpisodes() {
+    /**
+     * Carga todos los episodios desde la API y sincroniza los vistos de Firestore
+     */
+    fun loadEpisodes(userId: String) {
         viewModelScope.launch {
             _isLoading.value = true
             _error.value = null
 
             try {
+                // 1. Traer todos los episodios de la API
                 val allEpisodes = mutableListOf<Episode>()
                 var page = 1
                 var hasNext = true
@@ -37,29 +43,43 @@ class EpisodeViewModel : ViewModel() {
                         RetrofitInstance.api.getNextAllEpisodes(page)
                     }
 
-                    // Para comprobar que todos se cargan sin problema
-                    // primero llama a episode si va bien sigue llamando a episode page=2, =3... hasta que salga null
-                    Log.d("EpisodeVM", "Página cargada: $page")
-                    Log.d("EpisodeVM", "Episodios recibidos: ${response.results.size}")
-
                     allEpisodes.addAll(response.results)
-
                     hasNext = response.info.next != null
                     page++
                 }
-                // Muestro todos los episodios paara ver si se cargan, y los devuelvo todos juntos
-                Log.d("EpisodeVM", "TOTAL episodios: ${allEpisodes.size}")
-                _episodes.value = allEpisodes
+
+                // 2. Traer episodios vistos desde Firestore
+                val watchedSnapshot = FirebaseFirestore.getInstance()
+                    .collection("users")
+                    .document(userId)
+                    .collection("watchedEpisodes")
+                    .get()
+                    .await()
+
+                // Firestore almacena id como string, convertimos a Int
+                val watchedIds = watchedSnapshot.documents.mapNotNull { doc ->
+                    doc.id.toIntOrNull()
+                }
+
+                Log.d("EpisodeVM", "Vistos en Firestore: $watchedIds")
+
+                // 3. Marcar como vistos solo los que están en Firestore
+                val syncedEpisodes = allEpisodes.map { episode ->
+                    episode.copy(
+                        watched = watchedIds.contains(episode.id)
+                    )
+                }
+
+                // 4. Actualizar LiveData
+                _episodes.value = syncedEpisodes
 
             } catch (e: Exception) {
-                Log.e("EpisodeVM", "Error", e)
                 _episodes.value = emptyList()
-                _error.value = "Error al cargar episodios"
+                _error.value = "Error al cargar episodios: ${e.message}"
+                Log.e("EpisodeVM", "Error cargando episodios", e)
             } finally {
                 _isLoading.value = false
             }
         }
     }
-
-
 }

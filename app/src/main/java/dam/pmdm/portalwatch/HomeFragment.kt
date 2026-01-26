@@ -38,56 +38,78 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Configurar spinner
+        val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
+
+        // Spinner
         val adapterSpinner = ArrayAdapter(
             requireContext(),
             android.R.layout.simple_spinner_dropdown_item,
             resources.getStringArray(R.array.filter_options)
         )
         binding.spinnerFilter.adapter = adapterSpinner
-        binding.spinnerFilter.setSelection(0) // Todos por defecto
+        binding.spinnerFilter.setSelection(0)
+        binding.spinnerFilter.onItemSelectedListener =
+            object : android.widget.AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(
+                    parent: android.widget.AdapterView<*>?,
+                    view: View?,
+                    position: Int,
+                    id: Long
+                ) {
+                    val selectedOption = parent?.getItemAtPosition(position).toString()
+                    filterEpisodes(selectedOption)
+                }
 
-        // Inicializar adapter
+                override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
+            }
+
+        // Adapter
         episodeAdapter = EpisodeAdapter(
             emptyList(),
             onEpisodeClick = { episode ->
                 val bundle = bundleOf("episodeId" to episode.id)
-                findNavController().navigate(
-                    R.id.detailsEpisodeFragment,
-                    bundle
-                )
+                findNavController().navigate(R.id.detailsEpisodeFragment, bundle)
             },
             onSelectionChanged = { hasSelection ->
-                binding.btnSeen.visibility =
-                    if (hasSelection) View.VISIBLE else View.GONE
+                binding.btnSeen.visibility = if (hasSelection) View.VISIBLE else View.GONE
             }
         )
+
+        binding.rvEpisodes.apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = episodeAdapter
+        }
+
         val repository = EpisodeRepository()
 
+        // Observers
+        episodesViewModel.episodes.observe(viewLifecycleOwner) { list ->
+            episodeAdapter.updateList(list)
+        }
+
+        // Cargar episodios y sincronizar vistos
+        episodesViewModel.loadEpisodes(uid)
+        filterEpisodes(binding.spinnerFilter.selectedItem.toString())
+
+        // Botón visto
         binding.btnSeen.setOnClickListener {
             val selectedEpisodes = episodeAdapter.getSelectedEpisodes()
             if (selectedEpisodes.isEmpty()) return@setOnClickListener
 
-            val userId = FirebaseAuth.getInstance().currentUser?.uid
-                ?: return@setOnClickListener
-
             repository.saveWatchedEpisodes(
-                userId = userId,
+                userId = uid,
                 episodes = selectedEpisodes,
                 onSuccess = {
                     selectedEpisodes.forEach { it.watched = true }
                     episodeAdapter.clearSelection()
                     binding.btnSeen.visibility = View.GONE
-
                     Toast.makeText(
                         requireContext(),
                         getString(R.string.episodes_saved_success),
                         Toast.LENGTH_SHORT
                     ).show()
                 },
-                onError = { exception ->
-                    Log.e("Firestore", "Error guardando episodios", exception)
-
+                onError = {
                     Toast.makeText(
                         requireContext(),
                         getString(R.string.episodes_saved_error),
@@ -96,22 +118,15 @@ class HomeFragment : Fragment() {
                 }
             )
         }
-        // Configurar RecyclerView
-        binding.rvEpisodes.apply {
-            layoutManager = LinearLayoutManager(requireContext())
-            adapter = episodeAdapter
+    }
+
+    private fun filterEpisodes(option: String) {
+        val allEpisodes = episodesViewModel.episodes.value ?: emptyList()
+        val filteredList = when {
+            option.contains("vistos", ignoreCase = true) -> allEpisodes.filter { it.watched }
+            else -> allEpisodes
         }
-
-        // Observar datos
-        episodesViewModel.episodes.observe(viewLifecycleOwner) { list ->
-            episodeAdapter.updateList(list)
-            println("Episodios recibidos: ${list.size}")
-
-        }
-
-        // Cargar episodios
-        episodesViewModel.loadEpisodes()
-
+        episodeAdapter.updateList(filteredList)
     }
 
     override fun onDestroyView() {
