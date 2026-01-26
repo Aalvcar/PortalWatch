@@ -1,7 +1,6 @@
 package dam.pmdm.portalwatch
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,10 +12,8 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
 import dam.pmdm.portalwatch.data.EpisodeRepository
 import dam.pmdm.portalwatch.databinding.FragmentHomeBinding
-import dam.pmdm.portalwatch.model.Episode
 import dam.pmdm.portalwatch.ui.EpisodeViewModel
 
 class HomeFragment : Fragment() {
@@ -40,7 +37,7 @@ class HomeFragment : Fragment() {
 
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
 
-        // Spinner
+        // Spinner usando posición
         val adapterSpinner = ArrayAdapter(
             requireContext(),
             android.R.layout.simple_spinner_dropdown_item,
@@ -56,8 +53,10 @@ class HomeFragment : Fragment() {
                     position: Int,
                     id: Long
                 ) {
-                    val selectedOption = parent?.getItemAtPosition(position).toString()
-                    filterEpisodes(selectedOption)
+                    when (position) {
+                        0 -> filterEpisodes(all = true)   // "Todos"
+                        1 -> filterEpisodes(all = false)  // "Solo vistos"
+                    }
                 }
 
                 override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
@@ -89,7 +88,6 @@ class HomeFragment : Fragment() {
 
         // Cargar episodios y sincronizar vistos
         episodesViewModel.loadEpisodes(uid)
-        filterEpisodes(binding.spinnerFilter.selectedItem.toString())
 
         // Botón visto
         binding.btnSeen.setOnClickListener {
@@ -120,12 +118,10 @@ class HomeFragment : Fragment() {
         }
     }
 
-    private fun filterEpisodes(option: String) {
+    // Filter usando booleano en lugar de texto
+    private fun filterEpisodes(all: Boolean) {
         val allEpisodes = episodesViewModel.episodes.value ?: emptyList()
-        val filteredList = when {
-            option.contains("vistos", ignoreCase = true) -> allEpisodes.filter { it.watched }
-            else -> allEpisodes
-        }
+        val filteredList = if (all) allEpisodes else allEpisodes.filter { it.watched }
         episodeAdapter.updateList(filteredList)
     }
 

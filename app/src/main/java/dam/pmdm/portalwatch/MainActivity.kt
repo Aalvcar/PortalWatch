@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.NavController
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.NavigationUI
@@ -79,6 +80,11 @@ class MainActivity : BaseActivity() {
                 R.id.Acerca_de -> {
                     binding.drawerLayout.closeDrawers()
                     showAboutDialog()
+                    true
+                }
+                R.id.Estadísticas -> {
+                    binding.drawerLayout.closeDrawers()
+                    findNavController(R.id.nav_host_fragment).navigate(R.id.statisticsFragment)
                     true
                 }
                 else -> NavigationUI.onNavDestinationSelected(item, navController).also {

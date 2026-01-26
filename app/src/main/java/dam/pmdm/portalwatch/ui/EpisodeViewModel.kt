@@ -31,7 +31,7 @@ class EpisodeViewModel : ViewModel() {
             _error.value = null
 
             try {
-                // 1. Traer todos los episodios de la API
+                // Traer todos los episodios de la API
                 val allEpisodes = mutableListOf<Episode>()
                 var page = 1
                 var hasNext = true
@@ -48,7 +48,7 @@ class EpisodeViewModel : ViewModel() {
                     page++
                 }
 
-                // 2. Traer episodios vistos desde Firestore
+                // Traer episodios vistos desde Firestore
                 val watchedSnapshot = FirebaseFirestore.getInstance()
                     .collection("users")
                     .document(userId)
@@ -61,16 +61,14 @@ class EpisodeViewModel : ViewModel() {
                     doc.id.toIntOrNull()
                 }
 
-                Log.d("EpisodeVM", "Vistos en Firestore: $watchedIds")
-
-                // 3. Marcar como vistos solo los que están en Firestore
+                //Marcar como vistos solo los que están en Firestore
                 val syncedEpisodes = allEpisodes.map { episode ->
                     episode.copy(
                         watched = watchedIds.contains(episode.id)
                     )
                 }
 
-                // 4. Actualizar LiveData
+                // Actualizar LiveData
                 _episodes.value = syncedEpisodes
 
             } catch (e: Exception) {

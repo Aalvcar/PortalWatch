@@ -42,6 +42,8 @@
 
     <string name="toolbar_episodios">Épisodes</string>
     <string name="toolbar_ajustes">Paramètres</string>
+    <string name="toolbar_Statistics">Statistiques</string>
+
 
     <string name="switch_dark_mode">Mode sombre</string>
     <string name="switch_light_mode">Mode Clair</string>
@@ -78,5 +80,7 @@
     <string name="episodes_saved_success">Épisodes marqués comme vus</string>
     <string name="episodes_saved_error">Erreur lors de l\'enregistrement des épisodes</string>
 
+    <string name="seen_count">Vous avez vu %1$d sur %2$d épisodes</string>
+    <string name="percentage_completed">%1$d%% terminé</string>
 
 </resources>
