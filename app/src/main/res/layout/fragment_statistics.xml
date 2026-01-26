@@ -3,22 +3,37 @@
     android:id="@+id/statisticsContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:gravity="center"
+    android:orientation="vertical"
     android:padding="24dp">
 
     <TextView
         android:id="@+id/tvSeenCount"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
         android:text=""
-        android:textSize="20sp"
-        android:layout_marginBottom="16dp"/>
+        android:textSize="20sp" />
 
     <TextView
         android:id="@+id/tvPercentage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text=""
-        android:textSize="18sp"/>
+        android:textSize="18sp" />
+
+
+    <com.echo.holographlibrary.PieGraph
+        android:id="@+id/pieGraph"
+        android:layout_marginTop="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="300dp" />
+
+    <TextView
+        android:id="@+id/leyend"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textSize="16sp" />
+
 </LinearLayout>

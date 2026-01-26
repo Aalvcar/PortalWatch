@@ -77,4 +77,9 @@
     <string name="seen_count">Has visto %1$d de %2$d episodios</string>
     <string name="percentage_completed">%1$d %% completado</string>
 
+    <string name="seen">Vistos</string>
+    <string name="unseen">No vistos</string>
+    <string name="legend_stats">Vistos: %1$d\nNo vistos: %2$d</string>
+
+
 </resources>

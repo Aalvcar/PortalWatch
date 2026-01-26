@@ -58,6 +58,9 @@ dependencies {
     implementation(libs.firebase.firestore)
     implementation(libs.kotlinx.coroutines.play.services)
 
+    // Libreria para las gráficas circulares
+    implementation(libs.android.holo.graph)
+
     // Retrofit
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
