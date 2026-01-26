@@ -14,11 +14,9 @@ class EpisodeAdapter(
     private val onSelectionChanged: (Boolean) -> Unit
 ) : RecyclerView.Adapter<EpisodeAdapter.EpisodeViewHolder>() {
 
-    // IDs de episodios seleccionados
     private val selectedEpisodes = mutableSetOf<Int>()
 
     inner class EpisodeViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-
         val name: TextView = itemView.findViewById(R.id.tvEpisodeName)
         val code: TextView = itemView.findViewById(R.id.tvEpisodeCode)
         val date: TextView = itemView.findViewById(R.id.tvAirDate)
@@ -30,39 +28,38 @@ class EpisodeAdapter(
             code.text = episode.episode
             date.text = episode.air_date
 
-            // Mostrar checkbox solo si hay modo selección
-            checkbox.visibility =
-                if (selectedEpisodes.isNotEmpty()) View.VISIBLE else View.GONE
-
-            // Evitar disparos fantasma
-            checkbox.setOnCheckedChangeListener(null)
-            checkbox.isChecked = selectedEpisodes.contains(episode.id)
-
-            checkbox.setOnCheckedChangeListener { _, isChecked ->
-                if (isChecked) {
-                    selectedEpisodes.add(episode.id)
-                } else {
-                    selectedEpisodes.remove(episode.id)
-                }
-
-                onSelectionChanged(selectedEpisodes.isNotEmpty())
-                notifyItemChanged(adapterPosition)
-            }
-
             itemView.setOnClickListener {
-                if (selectedEpisodes.isEmpty()) {
-                    onEpisodeClick(episode)
+                if (selectedEpisodes.isNotEmpty()) {
+                    toggleSelection(episode)
                 } else {
-                    checkbox.isChecked = !checkbox.isChecked
+                    onEpisodeClick(episode)
                 }
             }
 
             itemView.setOnLongClickListener {
-                selectedEpisodes.add(episode.id)
-                onSelectionChanged(true)
-                notifyDataSetChanged()
+                toggleSelection(episode)
                 true
             }
+
+            checkbox.visibility =
+                if (selectedEpisodes.isNotEmpty()) View.VISIBLE else View.GONE
+
+            checkbox.isChecked = selectedEpisodes.contains(episode.id)
+
+            checkbox.setOnClickListener {
+                toggleSelection(episode)
+            }
+        }
+
+        private fun toggleSelection(episode: Episode) {
+            if (selectedEpisodes.contains(episode.id)) {
+                selectedEpisodes.remove(episode.id)
+            } else {
+                selectedEpisodes.add(episode.id)
+            }
+
+            onSelectionChanged(selectedEpisodes.isNotEmpty())
+            notifyDataSetChanged()
         }
     }
 
@@ -80,7 +77,6 @@ class EpisodeAdapter(
 
     fun updateList(newList: List<Episode>) {
         episodes = newList
-        selectedEpisodes.clear()
         notifyDataSetChanged()
     }
 

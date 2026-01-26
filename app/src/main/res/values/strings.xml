@@ -13,17 +13,17 @@
     <string name="message_ok">Registro exitoso</string>
     <string name="title_error">Error</string>
 
-        <!-- Para error de login-->
+    <!-- Para error de login-->
     <string name="titulo_error_login">Error al autenticar</string>
     <string name="cuerpo_error_login">Email o contraseña incorrectos</string>
     <string name="campos_obligatorios">Email y contraseña obligatorios</string>
 
-         <!-- Para las validaciones -->
+    <!-- Para las validaciones -->
     <string name="validation_email">Email no válido</string>
     <string name="validation_password">La contraseña debe tener al menos 6 caracteres</string>
     <string name="validation_password_repeat">Las contraseñas no coinciden</string>
 
-        <!-- Para error de creacion usuario-->
+    <!-- Para error de creacion usuario-->
     <string name="error_BBDD">Inténtelo de nuevo más tarde, error en la BBDD</string>
     <string name="lateral_estadisticas">Estadísticas</string>
     <string name="lateral_ajustes">Ajustes</string>
@@ -68,6 +68,9 @@
     <string name="retry">Actualizar</string>
 
     <string name="btn_visto">Visto</string>
+
+    <string name="episodes_saved_success">Episodios marcados como vistos</string>
+    <string name="episodes_saved_error">Error al guardar los episodios</string>
 
 
 </resources>

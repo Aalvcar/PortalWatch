@@ -70,4 +70,7 @@
     <string name="retry">Load</string>
     <string name="btn_visto">Watched</string>
 
+    <string name="episodes_saved_success">Episodes marked as watched</string>
+    <string name="episodes_saved_error">Error saving episodes</string>
+
 </resources>

@@ -75,4 +75,8 @@
     <string name="retry">Load</string>
     <string name="btn_visto">Vu</string>
 
+    <string name="episodes_saved_success">Épisodes marqués comme vus</string>
+    <string name="episodes_saved_error">Erreur lors de l\'enregistrement des épisodes</string>
+
+
 </resources>

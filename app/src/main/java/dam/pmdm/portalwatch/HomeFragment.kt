@@ -1,16 +1,22 @@
 package dam.pmdm.portalwatch
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import dam.pmdm.portalwatch.data.EpisodeRepository
 import dam.pmdm.portalwatch.databinding.FragmentHomeBinding
+import dam.pmdm.portalwatch.model.Episode
 import dam.pmdm.portalwatch.ui.EpisodeViewModel
 
 class HomeFragment : Fragment() {
@@ -56,9 +62,39 @@ class HomeFragment : Fragment() {
                     if (hasSelection) View.VISIBLE else View.GONE
             }
         )
+        val repository = EpisodeRepository()
 
         binding.btnSeen.setOnClickListener {
-            episodeAdapter.clearSelection()
+            val selectedEpisodes = episodeAdapter.getSelectedEpisodes()
+            if (selectedEpisodes.isEmpty()) return@setOnClickListener
+
+            val userId = FirebaseAuth.getInstance().currentUser?.uid
+                ?: return@setOnClickListener
+
+            repository.saveWatchedEpisodes(
+                userId = userId,
+                episodes = selectedEpisodes,
+                onSuccess = {
+                    selectedEpisodes.forEach { it.watched = true }
+                    episodeAdapter.clearSelection()
+                    binding.btnSeen.visibility = View.GONE
+
+                    Toast.makeText(
+                        requireContext(),
+                        getString(R.string.episodes_saved_success),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                },
+                onError = { exception ->
+                    Log.e("Firestore", "Error guardando episodios", exception)
+
+                    Toast.makeText(
+                        requireContext(),
+                        getString(R.string.episodes_saved_error),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            )
         }
         // Configurar RecyclerView
         binding.rvEpisodes.apply {
@@ -76,9 +112,7 @@ class HomeFragment : Fragment() {
         // Cargar episodios
         episodesViewModel.loadEpisodes()
 
-
     }
-
 
     override fun onDestroyView() {
         super.onDestroyView()
