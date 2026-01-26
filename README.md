@@ -123,4 +123,4 @@ Hacer un una funcionalidad de opiniones sobre el capítulo, que los usuarios pue
 
 
 Gracias por leer!!
-Espero disfruten de la App.
+Espero que disfruten de la App.
